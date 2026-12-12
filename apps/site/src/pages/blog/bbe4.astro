@@ -1,0 +1,186 @@
+---
+import { Image } from "astro:assets";
+import MainLayout from "@/layouts/MainLayout.astro";
+import FilePath from "@/components/FilePath.astro";
+import bioeconomy from "@/assets/blog/bbe4/bioeconomy.jpg";
+import bioplastics from "@/assets/blog/bbe4/bioplastics.jpg";
+
+const sizes = "(min-width: 770px) 720px, calc(100vw - 40px)";
+---
+
+<MainLayout
+  title="Three Things You Need to Know About Bioproducts — Jason"
+  description="What I learned about breaking plants down into sugars, and how those sugars become biofuels and bioplastics."
+>
+  <FilePath />
+  <section class="section">
+    <div class="container container-narrow">
+      <article class="post">
+        <header class="post-header">
+          <p class="post-tag">Biorenewables</p>
+          <h1>Three Things You Need to Know About Bioproducts</h1>
+        </header>
+
+        <p>The movement towards paper and wooden products is a huge shift in bio renewability. Reducing our need for plastics that pollute the environment in favor of natural products has multiple benefits for the environment. But paper and wood are not the only resources that the earth has to offer that are biorenewable. Recently I learned about biorenewable products we don’t really have a chance to interact with in our everyday's lives, but that still have a massive influence in the field that they do influence. I am talking about biofuels and powering everything that we interact with, from electricity to central heating to the gas in cars.</p>
+
+        <h2>Sugar as a Building Block</h2>
+
+        <p>Sugar is a basic building block that makes up different kinds of plants. We think about it a lot when it comes to food, but sugar is not only useful as something that we can eat, but also as a basic building block for other useful bio products. But first some work needs to be done in order to break down the complex molecules in a plant to the simple sugars that are useful.</p>
+
+        <figure>
+          <a href={bioeconomy.src} target="_blank" rel="noopener">
+            <Image
+              src={bioeconomy}
+              alt="Diagram of the bioeconomy cycle. Sugarcane farming sends by-products of the sugarcane industry to a biorefinery. A thermal and fermentation process turns them into sugar and biofuel for the world market, which also sells special chemicals and value-added bioproducts. Biofuel consumption emits CO2 by combustion, and CO2 absorption and fixation by the next sugarcane crop closes the loop."
+              widths={[691]}
+              sizes={sizes}
+            />
+          </a>
+          <figcaption>Click the image to view it full size.</figcaption>
+        </figure>
+
+        <p>The process of this extraction can range from simple to complex depending on the input resource. For example a simple source is when extracting the sugar from sugar cane. This can be done with just some crushing and some distilling. But other sources such as the starch or cellulose from corn husks can be considerably more complex, but more valuable as those can be collected as waste from other processes <a class="cite" href="#wc-unlocking-sugar">(Unlocking Sugar)</a>.</p>
+
+        <p>While the processes are highly complex with multiple steps for optimal yield and efficiency, it can mostly be boiled down the two main steps: grinding up the input and letting microbes ferment. The microbe fermentation step is what breaks down the complex starches and carbohydrates into simple sugars. While this process seems a little strange the sugars can be incredibly useful for products as discussed later.</p>
+
+        <h2>Biofuels</h2>
+
+        <p>Biofuels are one of the many products that we can make with those sugars. They stand out to me because when we think about the environment and how we are impacting it negatively, cars and the greenhouse gas emissions are one of the top things that come to mind. So when there is a green alternative in bio based fuels that are derived from natural sources and burn cleaner, it seems like we have a wonderful solution to clean up our environment.</p>
+
+        <p>Ethanol is one of the most common that is produced that can be used as fuels in cars. I believe the process is pretty complex, but it seems that using different methods of distilling and essentially cooking the starches in corn we are able to produce a fuel that is comparable to gasoline. There are some drawbacks in that it is not identical to normal petroleum based gas, so it needs to be mixed with petroleum to achieve normal driving fuel grade <a class="cite" href="#wc-biofuels-transportation">(Biofuels: Energy for Transportation)</a>.</p>
+
+        <h2>Bioplastics</h2>
+
+        <figure>
+          <Image
+            src={bioplastics}
+            alt="A white spoon, fork, and cup resting in a two-compartment white food container, all made of bioplastic, on a green background."
+            widths={[720, 1440]}
+            sizes={sizes}
+          />
+        </figure>
+
+        <p>Bioplastics is another product that can be produced from the sugars that we derive from plants. This is actually a very interesting field that we learned about, which is that there are different types of plastics and the different chemicals that go into the process can significantly change the end product.</p>
+
+        <p>One cool thing about bioplastics is that they can very closely emulate normal plastics, so much so that they become chemically identical, in that case they can be used as a direct drop in replacement. This makes those kinds of plastics very useful as no new infrastructure needs to be built, factories that used to use the old plastics can continue to use the new biobased plastics.</p>
+
+        <p>Then there are biobased plastics that are actually biodegradable, which is very useful for when plastics are not disposed of properly <a class="cite" href="#wc-bioplastics">(Wyss Institute)</a>.</p>
+
+        <section class="works-cited" aria-labelledby="works-cited-heading">
+          <h2 id="works-cited-heading">Works Cited</h2>
+          <ul class="works-list" role="list">
+            <li id="wc-biofuels-transportation">
+              “Biofuels: Energy for Transportation.” <cite>Energy.Gov</cite>, 26 Mar. 2014, <a href="https://www.energy.gov/cmei/fuels/biofuels-energy-transportation">https://www.energy.gov/cmei/fuels/biofuels-energy-transportation</a>.
+            </li>
+            <li id="wc-unlocking-sugar">
+              “Unlocking Sugar to Generate Biofuels and Bioproducts.” <cite>Brookhaven National Laboratory</cite>, <a href="https://www.bnl.gov/newsroom/news.php?a=121488">https://www.bnl.gov/newsroom/news.php?a=121488</a>.
+            </li>
+            <li id="wc-bioplastics">
+              Wyss Institute. “Bioplastics.” <cite>Wyss Institute</cite>, 5 Aug. 2016, <a href="https://wyss.harvard.edu/technology/bioplastic/">https://wyss.harvard.edu/technology/bioplastic/</a>.
+            </li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .container-narrow {
+    width: min(45rem, 100% - 2.5rem);
+  }
+
+  .post-header {
+    margin-bottom: 2rem;
+  }
+
+  .post-tag {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .post h1 {
+    font-size: 2.25rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .post h2 {
+    font-size: 1.4rem;
+    margin-top: 2.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .post p {
+    margin-bottom: 1.25rem;
+    line-height: 1.7;
+    color: var(--fg);
+  }
+
+  .post > *:last-child {
+    margin-bottom: 0;
+  }
+
+  .post figure {
+    margin: 2rem 0;
+  }
+
+  .post figure :global(img) {
+    width: 100%;
+    height: auto;
+    margin-inline: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .post figure a {
+    display: block;
+  }
+
+  .post figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .cite {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .cite:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .works-cited {
+    margin-top: 3rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .works-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .works-list li {
+    padding-left: 2rem;
+    text-indent: -2rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+    scroll-margin-top: 4rem;
+  }
+
+  .works-list li:target {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border-radius: 6px;
+  }
+</style>
